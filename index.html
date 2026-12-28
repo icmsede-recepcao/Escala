@@ -142,4 +142,5 @@ const c=ler("supabaseCfg")||SUPABASE_CONFIG;
 $("#cfg").elements.url.value=c.url;$("#cfg").elements.key.value=c.anonKey;
 if(c.url&&c.anonKey)try{db=supabase.createClient(c.url,c.anonKey);db.auth.onAuthStateChange((_,s)=>{logado=!!s;$("#login").hidden=logado;$("#painel").hidden=!logado;$("#entrar").textContent=logado?"Admin Ativo":"Entrar";if(logado)setTimeout(pedidos)})}catch{aviso("Confira a URL e a chave do Supabase.")}
 carregar();
-</script></body></html>
+</script>
+<script src="extras.js"></script></body></html>
