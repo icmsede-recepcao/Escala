@@ -1,9 +1,4 @@
-(()=>{document.head.insertAdjacentHTML("beforeend",`<style>
-nav button,nav button[data-t=mensagens]::after{font-size:.76rem;font-weight:800;letter-spacing:-.04em}
-nav button[data-t=mensagens]{font-size:0}
-nav button{padding:12px 0 10px}
-nav button span{width:31px;height:31px}
-</style>`);
+
 document.head.insertAdjacentHTML("beforeend",`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
 <style>
 body{font:14px/1.5 Sora,system-ui,sans-serif}
@@ -159,3 +154,9 @@ pedidos=async function(){
  n?b.dataset.n=n[1]:delete b.dataset.n;
 };
 })();
+document.head.insertAdjacentHTML("beforeend",`<style>
+nav button,nav button[data-t=mensagens]::after{font-size:.76rem;font-weight:800;letter-spacing:-.04em}
+nav button[data-t=mensagens]{font-size:0}
+nav button{padding:12px 0 10px}
+nav button span{width:31px;height:31px}
+</style>`);
