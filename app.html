@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Escala da Recepção 2027 - ICM Sede</title><meta name="theme-color" content="#1a1426">
+<style>
+:root{color-scheme:dark;--l:#ffffff26;--g:#ffffff0d;--rosa:#e9909b;--red:#b8354b;--zap:#63d071}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(at 10% 10%,#551725,#21121f 45%,#111830) fixed;min-height:100vh;padding:0 0 90px}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#19162aee;border-bottom:1px solid var(--l)}
+header b{flex:1}main{max-width:640px;margin:auto;padding:16px}
+.hero{text-align:center}.hero p:first-child{color:var(--rosa);font-size:.75rem;letter-spacing:.2em;font-weight:700}h1{font-size:1.55rem;margin:0}h2{font-size:1.15rem;margin:0 0 8px}
+.card{background:var(--g);border:1px solid var(--l);border-radius:20px;padding:20px;margin-bottom:16px;backdrop-filter:blur(12px)}
+button,input,select,textarea,.zap{font:inherit;color:#fff;background:#ffffff14;border:1px solid var(--l);border-radius:12px;padding:12px}
+input,select,textarea{width:100%;background:#211c32}label{display:block;margin:12px 0}fieldset{border:1px solid var(--l);border-radius:12px;margin:12px 0}fieldset label{display:inline-block;margin:4px 10px 4px 0}fieldset input{width:auto}
+button{cursor:pointer;font-weight:600}.red{background:var(--red)}.zap{display:block;width:100%;text-align:center;background:var(--zap);color:#06200d;font-weight:700;text-decoration:none;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.soft,small{color:#c6bfd0}small{display:block}.c{text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.grid div{margin:0;text-align:center}.grid b{display:block;font-size:2rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 4px;border-bottom:1px solid var(--l);text-align:left;vertical-align:top}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#111426;border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav button{background:none;border:0;font-size:.75rem;padding:10px 0;color:#aaa6b8}nav button span{display:block;font-size:1.3rem}nav [aria-selected=true]{color:var(--rosa)}
+#msg{position:fixed;left:16px;right:16px;bottom:96px;z-index:3;background:#fff;color:#21121f;border-radius:12px;padding:12px}
+@media print{body{background:#fff;color:#000}header,nav,.hero p,.nop,#msg{display:none!important}.card{border:0;padding:0}small{color:#444}}
+</style></head><body>
+<header><span aria-hidden="true" style="font-size:1.6rem">▦</span><b>ICM SEDE</b><button id="entrar">Entrar</button></header>
+<main>
+<div class="hero"><p>IGREJA DE CRISTO MARANATA • SEDE</p><h1>ESCALA DA RECEPÇÃO 2027</h1><p class="soft" id="status" role="status"></p></div>
+
+<section id="escala">
+<div class="card nop"><select id="mes" aria-label="Mês"></select><div class="row"><button id="atualizar">Atualizar</button><button id="copiar">Copiar</button><button id="imprimir">Imprimir</button></div></div>
+<div class="card" id="tabela"></div>
+<div class="card c nop"><h2>Precisa avisar ausência ou pedir troca?</h2><p class="soft">Fale com o coordenador da recepção pelo WhatsApp.</p><a class="zap" href="https://wa.me/556284785590" target="_blank" rel="noopener">Falar com Coordenador</a>+55 62 8478-5590</div>
+</section>
+
+<section id="minha" hidden><div class="card"><h2>Consultar Minha Escala</h2><select id="quem" class="nomes" aria-label="Seu nome"></select></div><div id="meus"></div></section>
+
+<section id="trocas" hidden><form id="troca" class="card"><h2>Solicitar Troca ou Enviar Aviso</h2>
+<label>Seu nome<select name="nome" class="nomes" required></select></label>
+<label>Tipo<select name="tipo"><option>Pedido de Troca</option><option>Aviso de Ausência</option><option>Aviso</option></select></label>
+<label>Data do culto<input type="date" name="data" min="2027-01-01" max="2027-12-31" required></label>
+<label>Horário<select name="horario"><option>09:00</option><option>19:00</option></select></label>
+<label>Motivo / mensagem<textarea name="mensagem" rows="4" maxlength="500" required></textarea></label>
+<button class="zap" value="zap">Enviar no WhatsApp do Coordenador</button><button value="reg" style="width:100%">Apenas Registrar</button></form></section>
+
+<section id="resumo" hidden><div class="grid" id="numeros"></div><div class="card"><h2>Participações em 2027</h2><div id="ranking"></div></div></section>
+
+<section id="admin" hidden>
+<form id="login" class="card c"><div style="font-size:3rem" aria-hidden="true">🔒</div><h2>Acesso Exclusivo do Administrador</h2><p class="soft">Apenas o responsável pela escala pode criar, editar ou excluir turnos de 2027.</p><label><input name="senha" type="password" placeholder="Digite o PIN do Admin" aria-label="PIN do Admin" autocomplete="current-password" required class="c"></label><button class="red" style="width:100%">Desbloquear Painel Admin</button></form>
+<div id="painel" hidden>
+<form id="turno" class="card"><h2 id="tituloForm">Novo turno</h2><input type="hidden" name="id">
+<label>Data<input name="data" type="date" min="2027-01-01" max="2027-12-31" required></label><label>Horário<select name="horario"><option>09:00</option><option>19:00</option></select></label>
+<fieldset><legend>Recepcionistas</legend><div id="fRec"></div></fieldset><fieldset><legend>Ceia</legend><div id="fCeia"></div></fieldset>
+<label>Observação<input name="observacao"></label><div class="row"><button class="red">Salvar turno</button><button type="reset">Limpar</button><button type="button" id="sair">Sair</button></div></form>
+<div class="card"><h2>Gerador de Domingos (2027)</h2><select id="mesGerar" aria-label="Mês a gerar"></select><div class="row"><button id="gerar">Gerar domingos do mês</button></div></div>
+<div class="card"><h2>Turnos do mês</h2><select id="mesAdmin" aria-label="Mês"></select><div id="lista"></div></div>
+<div class="card"><h2>Pedidos e Avisos</h2><div id="pedidos"></div></div>
+<div class="card"><h2 id="tituloEquipe">Equipe</h2><form id="novo" class="row"><input name="nome" placeholder="Nome do integrante" required><button class="red">Adicionar</button></form><div id="equipe" class="row"></div></div>
+<div class="card"><h2>Backup</h2><div class="row"><button id="exportar">Exportar JSON</button></div><label>Importar JSON<input type="file" id="importar" accept=".json"></label></div>
+</div>
+<details class="card"><summary>Conexão com o Supabase</summary><form id="cfg"><label>URL do projeto<input name="url" type="url" required></label><label>Chave anon ou publishable<input name="key" required></label><button>Salvar neste aparelho</button></form></details>
+</section>
+</main>
+<nav><button data-t="escala" aria-selected="true"><span>▤</span>Escala</button><button data-t="minha"><span>☺</span>Minha</button><button data-t="trocas"><span>⇄</span>Trocas</button><button data-t="resumo"><span>▥</span>Resumo</button><button data-t="admin"><span>⚿</span>Admin</button></nav>
+<div id="msg" role="alert" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// PREENCHA ANTES DE PUBLICAR. Nunca use a chave service_role / secret.
+const SUPABASE_CONFIG={url:"https://phwxzairivnfwgrcjqjd.supabase.co",anonKey:"sb_publishable_PsPBm45icnbrjszfTB5UvA_P-XRdc9C"};
+// E-mail do usuário administrador criado no Supabase. O PIN é a senha dele.
+const ADMIN_EMAIL="antonioshalom45@gmail.com";
+const ZAP="556284785590";
+let equipe="Adrienne,Antônio Carlos,Cesar,Evania,George,Ivanneide,Jeane,Jilvan,João,José Ribeiro,Josilaine,Lucia,Ludmila,Luiz Fernando,Mª. Selma,Manoel,Márcia,Marcilene,Rebeca,Robson,Silvia,Wagner".split(",");
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const M="Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro".split(",");
+const ler=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const nomes=t=>String(t??"").split(",").map(x=>x.trim()).filter(Boolean);
+const dt=d=>new Date(d+"T12:00").toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});
+let db=null,turnos=ler("escalas2027")||[],logado=false,tm;
+const aviso=t=>{$("#msg").textContent=t;$("#msg").hidden=false;clearTimeout(tm);tm=setTimeout(()=>$("#msg").hidden=true,5000)};
+const doMes=m=>turnos.filter(t=>+t.data.slice(5,7)===+m);
+for(const s of["#mes","#mesAdmin","#mesGerar"])$(s).innerHTML=M.map((m,i)=>`<option value="${i+1}">${m} 2027</option>`).join("");
+
+function render(){
+ const m=$("#mes").value,l=doMes(m);
+ $("#tabela").innerHTML=`<h2 class="c">${M[m-1]} 2027</h2>`+(l.length?`<table><tr><th>Data</th><th>Hora</th><th>Recepção</th><th>Ceia</th></tr>${l.map(t=>`<tr><td>${dt(t.data)}<small>${esc(t.observacao)}</small></td><td>${esc(t.horario)}</td><td>${esc(t.recepcionistas)||"A definir"}</td><td>${esc(t.ceia)||"-"}</td></tr>`).join("")}</table>`:`<p class="c soft">Montagem em andamento. Nenhum turno cadastrado para este mês ainda.</p>`);
+ all(".nomes").forEach(s=>{const v=s.value;s.innerHTML='<option value="">Selecione seu nome</option>'+equipe.map(n=>`<option>${esc(n)}</option>`).join("");s.value=v});
+ const q=$("#quem").value,meus=turnos.filter(t=>q&&[...nomes(t.recepcionistas),...nomes(t.ceia)].includes(q));
+ $("#meus").innerHTML=meus.map(t=>`<div class="card"><b>${dt(t.data)}, ${t.horario}</b><small>${[nomes(t.recepcionistas).includes(q)&&"Recepção",nomes(t.ceia).includes(q)&&"Ceia"].filter(Boolean).join(" e ")}</small></div>`).join("")||`<div class="card c soft">${q?"Nenhum turno para este nome ainda.":"Selecione seu nome acima."}</div>`;
+ $("#numeros").innerHTML=[["Turnos criados",turnos.length],["Datas",new Set(turnos.map(t=>t.data)).size],["Turnos preenchidos",turnos.filter(t=>nomes(t.recepcionistas).length).length],["Escalas de Ceia",turnos.filter(t=>nomes(t.ceia).length).length]].map(([a,b])=>`<div class="card"><b>${b}</b>${a}</div>`).join("");
+ const r={};for(const t of turnos)["recepcionistas","ceia"].forEach((k,i)=>nomes(t[k]).forEach(n=>(r[n]??=[0,0])[i]++));
+ const rk=Object.entries(r).sort((a,b)=>b[1][0]+b[1][1]-a[1][0]-a[1][1]);
+ $("#ranking").innerHTML=rk.length?`<table><tr><th>Integrante</th><th>Recepção</th><th>Ceia</th><th>Total</th></tr>${rk.map(([n,[a,b]])=>`<tr><td>${esc(n)}</td><td>${a}</td><td>${b}</td><td>${a+b}</td></tr>`).join("")}</table>`:'<p class="soft">As participações aparecerão quando houver turnos.</p>';
+ $("#lista").innerHTML=doMes($("#mesAdmin").value).map(t=>`<div class="row"><span style="flex:1">${dt(t.data)}, ${t.horario}<small>${esc(t.recepcionistas)}</small></span><button data-ed="${t.id}">Editar</button><button data-del="${t.id}">Excluir</button></div>`).join("")||'<p class="soft">Nenhum turno.</p>';
+ $("#tituloEquipe").textContent=`Equipe da Recepção (${equipe.length})`;
+ $("#equipe").innerHTML=equipe.map(n=>`<button data-n="${esc(n)}">${esc(n)} ×</button>`).join("");
+}
+function caixas(t={}){for(const[id,k]of[["#fRec","recepcionistas"],["#fCeia","ceia"]]){const s=nomes(t[k]);$(id).innerHTML=[...new Set([...equipe,...s])].map(n=>`<label><input type="checkbox" name="${k}" value="${esc(n)}" ${s.includes(n)?"checked":""}> ${esc(n)}</label>`).join("")}}
+
+async function carregar(){
+ const st=t=>$("#status").textContent=t;
+ if(!db){st("○ Modo local: Supabase não configurado");return render()}
+ try{
+  const[a,b]=await Promise.all([db.from("escalas").select("*").order("data").order("horario"),db.from("membros").select("nome").order("nome")]);
+  if(a.error||b.error)throw 1;
+  turnos=a.data;equipe=b.data.map(x=>x.nome);gravar("escalas2027",turnos);st("● Nuvem: sincronizado");
+ }catch{st("○ Local: sem conexão, mostrando a última cópia")}
+ render();caixas();if(logado)pedidos();
+}
+async function pedidos(){
+ const{data}=await db.from("pedidos").select("*").eq("resolvido",false).order("criado");
+ $("#pedidos").innerHTML=(data||[]).map(p=>`<p><b>${esc(p.nome)}</b>: ${esc(p.tipo)}, ${dt(p.data)} ${esc(p.horario)}<small>${esc(p.mensagem)}</small><button data-ok="${p.id}">Marcar como resolvido</button></p>`).join("")||'<p class="soft">Nenhum pedido pendente.</p>';
+}
+const feito=(r,ok)=>{if(r.error)return aviso("Não foi possível salvar. Confira a conexão e o login.");aviso(ok);carregar()};
+function aba(n){all("main>section").forEach(s=>s.hidden=s.id!==n);all("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===n));scrollTo(0,0)}
+all("nav button").forEach(b=>b.onclick=()=>aba(b.dataset.t));
+$("#entrar").onclick=()=>aba("admin");
+$("#mes").onchange=$("#mesAdmin").onchange=$("#quem").onchange=render;
+$("#atualizar").onclick=carregar;$("#imprimir").onclick=()=>print();
+$("#copiar").onclick=async()=>{const m=$("#mes").value,x=`Escala ${M[m-1]} 2027\n`+doMes(m).map(t=>`${dt(t.data)} ${t.horario}: ${t.recepcionistas||"A definir"} | Ceia: ${t.ceia||"-"}`).join("\n");try{await navigator.clipboard.writeText(x);aviso("Escala copiada.")}catch{aviso("Este navegador bloqueou a cópia.")}};
+$("#troca").onsubmit=async e=>{
+ e.preventDefault();const f=e.target,p=Object.fromEntries(new FormData(f)),zap=e.submitter.value==="zap";
+ if(zap)open(`https://wa.me/${ZAP}?text=`+encodeURIComponent(`${p.tipo}\n${p.nome}, ${dt(p.data)} às ${p.horario}\n${p.mensagem}`),"_blank");
+ const ok=db&&!(await db.from("pedidos").insert(p)).error;
+ if(ok){f.reset();aviso("Registrado no painel.")}else if(!zap)aviso("Não foi registrado. Envie pelo WhatsApp.");
+};
+$("#login").onsubmit=async e=>{e.preventDefault();if(!db||!ADMIN_EMAIL)return aviso("Configure o Supabase e o ADMIN_EMAIL no código.");const f=e.target;const{error}=await db.auth.signInWithPassword({email:ADMIN_EMAIL,password:f.senha.value});if(error)aviso("PIN não aceito. Confira também a conexão.");else f.reset()};
+$("#sair").onclick=()=>db.auth.signOut();
+$("#turno").onreset=()=>{$("#turno").elements.id.value="";$("#tituloForm").textContent="Novo turno"};
+$("#turno").onsubmit=async e=>{e.preventDefault();const f=e.target,d=new FormData(f),id=d.get("id");const v={data:d.get("data"),horario:d.get("horario"),observacao:d.get("observacao"),recepcionistas:d.getAll("recepcionistas").join(", "),ceia:d.getAll("ceia").join(", ")};const r=await(id?db.from("escalas").update(v).eq("id",id):db.from("escalas").insert(v));if(r.error?.code==="23505")return aviso("Já existe turno nessa data e horário.");if(!r.error)f.reset();feito(r,"Turno salvo.")};
+$("#painel").onclick=async e=>{
+ const b=e.target,{ed,del,ok,n}=b.dataset;
+ if(ed){const t=turnos.find(x=>x.id===ed),f=$("#turno");for(const k of["id","data","horario","observacao"])f.elements[k].value=t[k];caixas(t);$("#tituloForm").textContent="Editar turno";f.scrollIntoView()}
+ if(ok)feito(await db.from("pedidos").update({resolvido:true}).eq("id",ok),"Resolvido.");
+ if(del||n){if(!b.dataset.c){b.dataset.c=1;b.textContent="Confirmar";return}
+  feito(await(del?db.from("escalas").delete().eq("id",del):db.from("membros").delete().eq("nome",n)),"Excluído.")}
+};
+$("#novo").onsubmit=async e=>{e.preventDefault();const f=e.target,nome=f.elements.nome.value.trim().replace(/,/g,"");const r=await db.from("membros").upsert({nome});f.reset();feito(r,"Integrante adicionado.")};
+$("#gerar").onclick=async()=>{const m=+$("#mesGerar").value,v=[];for(let d=new Date(Date.UTC(2027,0,3));d.getUTCFullYear()===2027;d.setUTCDate(d.getUTCDate()+7))if(d.getUTCMonth()+1===m)for(const horario of["09:00","19:00"])v.push({data:d.toISOString().slice(0,10),horario});feito(await db.from("escalas").upsert(v,{onConflict:"data,horario",ignoreDuplicates:true}),"Domingos gerados.")};
+$("#exportar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(turnos,null,2)],{type:"application/json"}));a.download="escala-2027-backup.json";a.click()};
+$("#importar").onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()).map(({data,horario,recepcionistas="",ceia="",observacao=""})=>({data,horario,recepcionistas,ceia,observacao}));feito(await db.from("escalas").upsert(v,{onConflict:"data,horario"}),"Backup importado.")}catch{aviso("Arquivo de backup inválido.")}e.target.value=""};
+$("#cfg").onsubmit=e=>{e.preventDefault();const f=e.target,key=f.elements.key.value.trim();let p="";try{p=JSON.parse(atob(key.split(".")[1])).role}catch{}if(p==="service_role"||key.startsWith("sb_secret_"))return aviso("Essa é a chave secreta. Use a anon.");gravar("supabaseCfg",{url:f.elements.url.value.trim(),anonKey:key});location.reload()};
+
+const c=ler("supabaseCfg")||SUPABASE_CONFIG;
+$("#cfg").elements.url.value=c.url;$("#cfg").elements.key.value=c.anonKey;
+if(c.url&&c.anonKey)try{db=supabase.createClient(c.url,c.anonKey);db.auth.onAuthStateChange((_,s)=>{logado=!!s;$("#login").hidden=logado;$("#painel").hidden=!logado;$("#entrar").textContent=logado?"Admin Ativo":"Entrar";if(logado)setTimeout(pedidos)})}catch{aviso("Confira a URL e a chave do Supabase.")}
+carregar();
+</script></body></html>
