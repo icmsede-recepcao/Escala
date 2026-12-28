@@ -102,4 +102,24 @@ if(db)db.auth.onAuthStateChange((_,s)=>{
  if(!s){$("#folha").hidden=true;$("#pedidos").innerHTML="";if(!sMs.hidden||!$("#resumo").hidden)aba("escala")}
  setTimeout(()=>{render();mural()});
 });
+})();(()=>{
+document.head.insertAdjacentHTML("beforeend",`<style>
+.cab{display:flex;align-items:center;gap:8px;margin-bottom:8px}.cab b{font-size:1.15rem}.cab span{color:var(--l,#aaa);opacity:1}.cab i{font-style:normal;color:#c6bfd0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{font-size:1.05rem;font-weight:600;padding:8px 16px;border-radius:99px;background:#ffffff14;border:1px solid var(--l)}
+.chip.vazio{font-style:italic;font-weight:400;color:#c6bfd0;border-style:dashed}
+</style>`);
+const chips=v=>`<div class="chips">${nomes(v).map(n=>`<span class="chip">${esc(n)}</span>`).join("")||'<span class="chip vazio">A definir</span>'}</div>`;
+const antes=render;
+render=function(){
+ antes();
+ all("#tabela .t").forEach(c=>{
+  const id=c.querySelector('[data-a="trocar"]')?.dataset.id;
+  const t=turnos.find(x=>String(x.id)===id);if(!t)return;
+  c.querySelectorAll(":scope>b,:scope>small").forEach(e=>e.remove());
+  c.insertAdjacentHTML("afterbegin",`<div class="cab"><b>${esc(t.horario.slice(0,5))}</b><i>• Recepção</i></div>${chips(t.recepcionistas)}${nomes(t.ceia).length?`<div class="cab"><i>• Ceia</i></div>${chips(t.ceia)}`:""}${t.observacao?`<small>${esc(t.observacao)}</small>`:""}`);
+ });
+};
+$("#mes").onchange=$("#mesAdmin").onchange=$("#quem").onchange=render;
+render();
 })();
