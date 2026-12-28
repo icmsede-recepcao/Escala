@@ -153,7 +153,8 @@ pedidos=async function(){
  const b=$('nav [data-t="mensagens"]'),n=b.textContent.match(/\((\d+)\)/);
  n?b.dataset.n=n[1]:delete b.dataset.n;
 };
-})();document.head.insertAdjacentHTML("beforeend",`<style>
+})();
+document.head.insertAdjacentHTML("beforeend",`<style>
 nav button,nav button[data-t=mensagens]::after{font-size:.76rem;font-weight:800;letter-spacing:-.04em}
 nav button[data-t=mensagens]{font-size:0}
 nav button{padding:12px 0 10px}
