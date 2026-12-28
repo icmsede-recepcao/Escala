@@ -124,33 +124,3 @@ render=function(){
 $("#mes").onchange=$("#mesAdmin").onchange=$("#quem").onchange=render;
 render();
 })();
-(()=>{
-const ic={
- escala:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
- minha:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
- trocas:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
- resumo:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',
- avisos:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
- mensagens:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
- admin:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
-};
-let css=`body{padding-bottom:120px}
-nav{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;gap:2px;border:1px solid var(--l);border-radius:26px;background:#141428;box-shadow:0 8px 24px #000a}
-nav button{position:relative;border-radius:20px;padding:10px 0 8px;font-size:.68rem;letter-spacing:-.02em;color:#c6bfd0}
-nav button[aria-selected=true]{background:#b8354b;color:#fff;box-shadow:none}
-nav button span{display:block;width:26px;height:26px;margin:0 auto 4px;font-size:0;background:currentColor}
-nav button[data-t=mensagens]{font-size:0}nav button[data-t=mensagens]::after{content:"Pedidos";font-size:.68rem}
-nav button[data-n]::before{content:attr(data-n);position:absolute;top:2px;right:4px;min-width:18px;border-radius:9px;background:#fff;color:#b8354b;font-size:.7rem;font-weight:800}
-.fab{bottom:calc(108px + env(safe-area-inset-bottom))}#msg{bottom:112px}`;
-for(const[k,p]of Object.entries(ic)){
- const u=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`)}") center/contain no-repeat`;
- css+=`nav button[data-t=${k}] span{-webkit-mask:${u};mask:${u}}`;
-}
-const s=document.createElement("style");s.textContent=css;document.head.append(s);
-const antes=pedidos;
-pedidos=async function(){
- await antes();
- const b=$('nav [data-t="mensagens"]'),n=b.textContent.match(/\((\d+)\)/);
- n?b.dataset.n=n[1]:delete b.dataset.n;
-};
-})();
