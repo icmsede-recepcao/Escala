@@ -102,7 +102,8 @@ if(db)db.auth.onAuthStateChange((_,s)=>{
  if(!s){$("#folha").hidden=true;$("#pedidos").innerHTML="";if(!sMs.hidden||!$("#resumo").hidden)aba("escala")}
  setTimeout(()=>{render();mural()});
 });
-})();(()=>{
+})();
+(()=>{
 document.head.insertAdjacentHTML("beforeend",`<style>
 .cab{display:flex;align-items:center;gap:8px;margin-bottom:8px}.cab b{font-size:1.15rem}.cab span{color:var(--l,#aaa);opacity:1}.cab i{font-style:normal;color:#c6bfd0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
