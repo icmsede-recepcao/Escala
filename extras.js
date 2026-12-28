@@ -1,4 +1,4 @@
-
+})();
 document.head.insertAdjacentHTML("beforeend",`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
 <style>
 body{font:14px/1.5 Sora,system-ui,sans-serif}
